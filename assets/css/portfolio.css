@@ -1146,6 +1146,25 @@ button.pf-card-thumb:hover .pf-card-hover-logo, button.pf-card-thumb:focus-visib
 .activity-head-text { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .activity-title { font-size: 20px; line-height: 28px; font-weight: 600; }
 .activity-org { font-size: 14px; line-height: 22px; color: var(--brand); }
+/* Certifications: one row per test (name - score - date - issuer), same row style as Sub Projects */
+.cert-score { flex: 1 1 auto; font-size: 18px; line-height: 26px; font-weight: 700; color: var(--brand-strong); }
+.cert-note { font-size: 14px; line-height: 22px; font-weight: 400; color: var(--ink-muted); }
+/* Note beside the score uses the same gap as the note beside the name */
+.cert-score .cert-note { margin-left: 10px; }
+/* Fixed widths keep date and issuer aligned across rows */
+.cert-date { flex: 0 0 96px; font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+.cert-issuer { flex: 0 0 136px; font-size: 14px; line-height: 22px; color: var(--ink-muted); text-align: right; }
+/* Leading icon: same badge as Awards (soft tone), drawn as strokes; 16px gap to the name like Awards */
+.award-icon.is-cert { flex: none; margin-right: -8px; background: var(--brand-soft); color: var(--brand-strong); }
+.award-icon.is-cert svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) {
+  /* Icon stays at the left; the wrapped lines line up under the name */
+  .cert-row { position: relative; padding-left: 52px; }
+  .award-icon.is-cert { position: absolute; left: 0; top: 16px; margin-right: 0; }
+  .cert-score { flex-basis: 100%; }
+  .cert-date { flex: 0 0 auto; }
+  .cert-issuer { flex: 0 0 auto; margin-left: auto; }
+}
 .activity-list { margin: 0; padding-left: 20px; font-size: 15px; line-height: 24px; display: flex; flex-direction: column; gap: 4px; }
 .callout { background: var(--surface-muted); border-radius: var(--radius-md); padding: 12px 16px; font-size: 14px; line-height: 22px; }
 .callout a { font-weight: 600; }
