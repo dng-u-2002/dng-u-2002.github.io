@@ -1111,11 +1111,12 @@ button.pf-card-thumb:hover .pf-card-hover-logo, button.pf-card-thumb:focus-visib
 .tile-title { font-size: 17px; line-height: 25px; font-weight: 600; }
 .tile-sub { font-size: 14px; line-height: 22px; color: var(--ink-muted); }
 /* 수상 및 전시: 가로형 카드 — [태그] 제목 / 프로젝트 ……… 연도 · 주최 */
-.award-wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: stretch; }
-.award-photo { position: relative; display: block; min-height: 240px; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-muted); cursor: zoom-in; }
+/* Photo column sized to the portrait award photo (1000x1476); rows share the photo height */
+.award-wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: stretch; }
+.award-photo { position: relative; display: block; align-self: start; aspect-ratio: 1000 / 1476; padding: 0; border: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-muted); cursor: zoom-in; }
 .award-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
 .award-photo:hover img { transform: scale(1.02); }
-.award-list { container-type: inline-size; border-top: 1px solid var(--border); }
+.award-list { container-type: inline-size; display: grid; grid-auto-rows: 1fr; border-top: 1px solid var(--border); }
 .award-row { display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: "icon title" "icon sub" "icon meta"; align-items: center; column-gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .award-icon { grid-area: icon; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; }
 .award-icon svg { width: 20px; height: 20px; fill: currentColor; }
@@ -1133,11 +1134,12 @@ button.pf-card-thumb:hover .pf-card-hover-logo, button.pf-card-thumb:focus-visib
   .award-row { grid-template-columns: 36px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "icon title sub meta"; column-gap: 24px; }
 }
 @media (max-width: 860px) {
-  .award-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .award-photo { min-height: 0; aspect-ratio: 2 / 1; }
+  .award-wrap { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
 }
 @media (max-width: 600px) {
-  .award-photo { aspect-ratio: 3 / 2; }
+  .award-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .award-photo { width: min(100%, 280px); }
+  .award-list { grid-auto-rows: auto; }
 }
 
 .activity-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
@@ -1287,6 +1289,20 @@ button.pf-card-thumb:hover .pf-card-hover-logo, button.pf-card-thumb:focus-visib
 @media (max-width: 860px) {
   .survey-split { grid-template-columns: minmax(0, 1fr); }
   .photo-fill .photo-zoom { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
+}
+/* Award section on detail pages: portrait photo + fact card */
+.award-split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.award-split-photo { aspect-ratio: 1000 / 1476; }
+.award-card { flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 24px; }
+.award-card .survey-intro { flex: none; }
+.award-facts { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.award-fact { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.award-fact dt { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--ink-muted); }
+.award-fact dd { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink); }
+@media (max-width: 600px) {
+  .award-split { grid-template-columns: minmax(0, 1fr); }
+  .award-split .photo { width: min(100%, 280px); }
+  .award-fact { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 .feedback-body { padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .feedback-quote { background: var(--surface-muted); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
