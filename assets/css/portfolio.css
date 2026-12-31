@@ -1074,6 +1074,11 @@ button.pf-card-thumb:hover .pf-card-hover-logo, button.pf-card-thumb:focus-visib
 .pf-card-meta { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 .pf-card-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: var(--ink); }
 .pf-card-summary { margin: 0 0 var(--space-2); font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+/* Design intent / role rows inside a project card */
+.card-facts { margin: 0 0 var(--space-2); padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+.card-facts > div { display: flex; gap: 12px; }
+.card-facts dt { flex: 0 0 52px; font-size: 13px; line-height: 22px; font-weight: 600; color: var(--brand); }
+.card-facts dd { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 14px; line-height: 22px; color: var(--ink); }
 
 /* ==========================================================================
    Layout helpers
@@ -1083,6 +1088,8 @@ button.pf-card-thumb:hover .pf-card-hover-logo, button.pf-card-thumb:focus-visib
 .group-title { font-size: 20px; line-height: 28px; font-weight: 600; }
 .grid { display: grid; gap: 24px; }
 .grid-320 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+/* Same breakpoint as .grid-320, but never more than two columns */
+.grid-2up { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(320px, 50% - 13px)), 1fr)); }
 .grid-440 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
 
 /* ==========================================================================
